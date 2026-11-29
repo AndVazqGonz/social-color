@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 506.64 389.93">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #f5f2ba;
+        stroke-dasharray: 48.98 48.98;
+        stroke-miterlimit: 10;
+        stroke-width: 4px;
+      }
+
+      .cls-2 {
+        fill: #f5f2ba;
+        font-family: DreamTeam-Regular, DreamTeam;
+        font-size: 74.34px;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="2" y="108.53" width="486.91" height="176.73" rx="88.37" ry="88.37"/>
+  <text class="cls-2" transform="translate(35.33 224.13)"><tspan x="0" y="0">INICIAR MI HISTORIA</tspan></text>
+</svg>
