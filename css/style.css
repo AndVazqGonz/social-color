@@ -3,6 +3,7 @@
 --color-text-title: #ffffff;
 --color-text-subtitle: #ffd849;
 --color-text-paragraph: #f7f8b9;
+--color-accent-two: #ffda6c;
 --color-accent-icons:#bc58b0;
 --color-hover:#3cffff;
 --font-title:"Press Start 2P", system-ui;
@@ -44,7 +45,7 @@ a:focus-visible {
 }
 
 .main-title:hover{
-    background: linear-gradient(90deg, var(--color-hover), var(--color-accent-icons));
+    background: linear-gradient(90deg, var(--color-accent-two), var(--color-accent-icons));
     background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -53,6 +54,7 @@ a:focus-visible {
      -webkit-background-clip: text;
   background-clip: text;
   animation: mover-degradado 4s linear infinite;
+  transition: all 1.5s, ease-in-out;
 }
 
 @keyframes mover-degradado { 
