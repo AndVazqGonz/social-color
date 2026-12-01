@@ -1,13 +1,16 @@
-let nodos = [];
-let colorRed =1;
+const nodos = [];
+const cantidadNodos = 65;
+const colorRed = [220, 39, 67];
 let velocidadBase = 0.6;
+let escenaActual = 0;
+let analisisIniciado = false;
 
 
 function setup(){
-    let canvas = createCanvas(windowWidth, windowHeight);
+    const canvas = createCanvas(windowWidth, windowHeight);
     canvas.parent('canvas-container');
 
-    for(let i=0; i=65; i++){
+    for(let i = 0; i < cantidadNodos; i++){
         nodos.push(new Nodo());
     }
 }
@@ -18,7 +21,7 @@ function draw(){
     for (let i = 0; i < nodos.length; i++){
         nodos[i].mover();
         nodos[i].mostrar();
-        nodos[i].conectar(nodos.slice(i));
+        nodos[i].conectar(nodos, i + 1);
     }
 }
 
@@ -45,16 +48,17 @@ class Nodo {
 
     mostrar (){
         noStroke();
-        fill(colorRed[1], colorRed[2], 180);
+        fill(colorRed[0], colorRed[1], colorRed[2]);
         circle(this.x,this.y, this.tamano);
     }
     
-    conectar(otrosNodos){
-        for(let otro of otroNodos) {
+    conectar(otrosNodos, indiceInicial){
+        for(let i = indiceInicial; i < otrosNodos.length; i++) {
+            const otro = otrosNodos[i];
             let d = dist(this.x, this.y, otro.x, otro.y);
             if (d < 110){
                 let alpha = map(d, 0, 110, 80, 0);
-                stroke(colorRed[0], colorRed[1], coloRed[2], alpha);
+                stroke(colorRed[0], colorRed[1], colorRed[2], alpha);
                 strokeWeight(1);
                 line(this.x, this.y, otro.x, otro.y);
             }
@@ -70,33 +74,47 @@ class Nodo {
 }
 
 function cambiarEscena(idEscena) {
-    document.querySelectorAll('.tarjeta-escena').forEach(escena=> { escena.classList.remove('activa');});
-    document.getElementById(idEscena).classList.add('activa');
+    const escenas = Array.from(document.querySelectorAll('.tarjeta-escena'));
+    const siguienteIndice = escenas.findIndex((escena) => escena.id === idEscena);
+
+    // Acepta únicamente avanzar una escena; el flag hace idempotente el inicio.
+    if (siguienteIndice !== escenaActual + 1) return;
+    if (escenaActual === 0 && analisisIniciado) return;
+
+    if (escenaActual === 0) analisisIniciado = true;
+
+    escenas[escenaActual].hidden = true;
+    escenas[siguienteIndice].hidden = false;
+    escenaActual = siguienteIndice;
 }
 
-function evaluarPerfil(){
-    let userInput = document.getElementById('usuario').ariaValueMax.trim();
-    const user = userInput ? (user.startsWith('@') ? userInput : '@' + userInput) : '@usuario' ; 
-    const seguidores = parseInt(document.getElementById('seguidores').value) || 0;
-    const seguidos = parseInt(document.getElementById('seguidos').value) || 0;
+function evaluarPerfil() {
+    const userInput = document.getElementById('usuario').value.trim();
+    const user = userInput ? (userInput.startsWith('@') ? userInput : `@${userInput}`) : '@usuario';
+    const seguidores = Number.parseInt(document.getElementById('seguidores').value, 10) || 0;
+    const seguidos = Number.parseInt(document.getElementById('seguidos').value, 10) || 0;
     const privacidad = document.getElementById('privacidad').value;
 
     const badge = document.getElementById('icono-estado');
     const titulo = document.getElementById('titulo-resultado');
     const mensaje = document.getElementById('mensaje-resultado');
 
-    if (privacidad == 'publica') {
-        colorRed;
+    if (privacidad === 'publico') {
         velocidadBase = 1.8;
-
         badge.className = 'badge badge-riesgo';
-        badge.innerText = 'Riesgo Alto ° Huella Expuesta';
+        badge.innerText = 'Riesgo alto · Huella expuesta';
         titulo.innerText = 'Tu vida está abierta al mundo';
-
-        let reflexion = 'Hola <strong>${user}</strong>. Tu cuenta al estar pública, toda la informacion y posts que compartes quedan registradas permanetemente en la web digital y <strong> cualquiera puede utilizarlas de forma incorrecta</strong>.<br></br>';
-
-        if (seguidores > seguidos) {
-            reflexion += 'Tienes <strong>${seguidores} seguidores</strong> observando lo que subes día a día.'
-        }
+        const alcance = seguidores > seguidos
+            ? ` Además, tienes ${seguidores} seguidores observando lo que compartes.`
+            : '';
+        mensaje.innerText = `Hola ${user}. Tu cuenta pública deja tus publicaciones visibles para cualquiera.${alcance}`;
+    } else {
+        velocidadBase = 0.6;
+        badge.className = 'badge badge-seguro';
+        badge.innerText = 'Riesgo bajo · Huella protegida';
+        titulo.innerText = 'Tu cuenta está protegida';
+        mensaje.innerText = `Hola ${user}. Tu cuenta privada limita quién puede ver tus publicaciones. Revisa periódicamente a tus seguidores y la información que compartes.`;
     }
+
+    cambiarEscena('escena3');
 }

@@ -1,72 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://use.typekit.net/siu1iwm.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://use.typekit.net/siu1iwm.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
     <title>Digital Print</title>
-    <link rel="stylesheet" href="./css/style.css">
-
-</head>
-<body>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
     <div id="canvas-container"></div>
 
-    <main class="contenedor-principal"> 
-    <header class="header">
-        <a id="cp-link" class="logo-main" target="blank" href="./" target="_blank">
-        <img src="./img/icon-page.svg" alt="GirlOctoX" class="logo-pic">
-     </a>
-    </header>
+    <main class="contenedor-principal">
+      <header class="header">
+        <a
+          id="cp-link"
+          class="logo-main"
+          target="blank"
+          href="./"
+          target="_blank"
+        >
+          <img src="./img/icon-page.svg" alt="GirlOctoX" class="logo-pic" />
+        </a>
+      </header>
 
-    <section id="escena1" class="tarjeta-escena-activa">
-         <h1>Digital Print</h1>
+      <section id="escena1" class="tarjeta-escena activa">
+        <h1>Digital Print</h1>
         <p><i>¿Qué tan expuesto estas en Instagram?</i></p>
-         <button class="btn-degradado" onclick="cambiarEscena('escena2')">Iniciar análisis</button>
-    </section>
+        <button class="btn-degradado" onclick="cambiarEscena('escena2')">
+          Iniciar análisis
+        </button>
+      </section>
 
-
-    <section id="escena2" class="tarjeta-escena">
-         <h2>¿Quién eres?</h2>
+      <section id="escena2" class="tarjeta-escena" hidden>
+        <h2>¿Quién eres?</h2>
         <p><i>¿Qué tan expuesto estas?</i></p>
         <div class="input">
-            <label for="usuario">Usuario</label>
-            <input type="text" id="usuario" placeholder="@tu_usuario" autocomplete="off">
+          <label for="usuario">Usuario</label>
+          <input
+            type="text"
+            id="usuario"
+            placeholder="@tu_usuario"
+            autocomplete="off"
+          />
         </div>
         <div class="follow-input">
-            <div class="input">
-                <label for="seguidores">Seguidores</label>
-                <input type="number" id="seguidores" placeholder="Ej. 320" min="0">
-            </div>
-            <div class="input">
-                <label for="seguidos">Seguids</label>
-                <input type="number" id="seguidos" placeholder="Ej. 50" min="0">
-            </div>
+          <div class="input">
+            <label for="seguidores">Seguidores</label>
+            <input
+              type="number"
+              id="seguidores"
+              placeholder="Ej. 320"
+              min="0"
+            />
+          </div>
+          <div class="input">
+            <label for="seguidos">Seguids</label>
+            <input type="number" id="seguidos" placeholder="Ej. 50" min="0" />
+          </div>
         </div>
 
         <div class="input">
-            <label for="privacidad">Privacidad</label>
-            <select id="privacidad">
-                <option value="publico">Público/ (Cualquiera puede verla).</option>
-                <option value="privado">Privado/ (Solo seguidores de confianza).</option>
-            </select>
+          <label for="privacidad">Privacidad</label>
+          <select id="privacidad">
+            <option value="publico">Público/ (Cualquiera puede verla).</option>
+            <option value="privado">
+              Privado/ (Solo seguidores de confianza).
+            </option>
+          </select>
         </div>
 
-         <button class="btn-degradado" onclick="evaluarPerfil()">Ver diagnóstico</button>
-    </section>
-    <section id="escena3" class="tarjeta-escena">
-        <div id ="icono-estado" class="badge"></div>
+        <button class="btn-degradado" onclick="evaluarPerfil()">
+          Ver diagnóstico
+        </button>
+      </section>
+      <section id="escena3" class="tarjeta-escena" hidden>
+        <div id="icono-estado" class="badge"></div>
         <h2 id="titulo-resultado"></h2>
-            <p id="mensaje-resultado" class="texto-diagnostico"></p>
-            <button class="btn-degradado" class="texto-diagnostico"></button>
-    </section>
-
+        <p id="mensaje-resultado" class="texto-diagnostico"></p>
+        <button class="btn-degradado" class="texto-diagnostico"></button>
+      </section>
     </main>
 
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.3.4/p5.min.js" integrity="sha512-zGE8CPs+hefOAOSuF8c8Hbt/DDoL+hsJax12U8UCPomxYkPMf4qhQmJTwSG7KzDjmemumjHFF13pUpouT4Ka1A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.3.4/p5.min.js"
+      integrity="sha512-zGE8CPs+hefOAOSuF8c8Hbt/DDoL+hsJax12U8UCPomxYkPMf4qhQmJTwSG7KzDjmemumjHFF13pUpouT4Ka1A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
     <script src="./js/digital-print.js"></script>
-</body>
+  </body>
 </html>

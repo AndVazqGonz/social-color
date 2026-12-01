@@ -27,12 +27,13 @@ body {
     color: var(--color-text-paragraph);
     accent-color: var(--color-accent-icons);
     font-family: var(--font-body);
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
     font-size: 1.5rem;
     text-align: center;
-    align-items:center;
 }
 
 a:focus-visible {
@@ -46,29 +47,47 @@ a:focus-visible {
     left: 0;
     width: 100%;
     height:100%;
-    z-index: 0; 
+    z-index: 0;
+    pointer-events: none;
+}
+
+#canvas-container canvas {
+    display: block;
 }
 
 .contenedor-principal {
-    position:relative;
-    z-index:1;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    max-width:460;
-    padding:20px;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 72px 20px 24px;
 }
 
 .tarjeta-escena {
-    display:none;
-    background: var(--color-background);
+    width: min(100%, 460px);
+    max-height: calc(100vh - 96px);
+    max-height: calc(100svh - 96px);
+    overflow-y: auto;
+    background: rgb(0 0 0 / 78%);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-radius: 20px;
     padding: 36px 30px;
     box-shadow: 0 20px 50px red;
     animation: aparecer 0.5s ease forwards;
+    scrollbar-color: var(--color-accent-icons) transparent;
 }
 
-.tarjeta-escena-activa {
+.tarjeta-escena[hidden] {
+    display: none;
+}
+
+.tarjeta-escena:not([hidden]) {
     display:block;
 }
 
@@ -169,6 +188,12 @@ input:focus, select:focus {
     text-emphasis-color: var(--color-text-title);
 }
 
+.tarjeta-escena > .btn-degradado {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+}
+
 .btn-degradado:hover {
     background: radial-gradient (45deg, var(--color-accent-icons) 20%, var(--color-accent-two)35%);
     border-color: var(--color-hover); 
@@ -197,26 +222,66 @@ input:focus, select:focus {
 }
 
 header{
-    background-color: var(--color-background);
-    font-size:1em;
-    text-align:left;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 1em;
+    text-align: left;
 }
 
 .logo-pic{
-    width: 30%;
+    display: block;
+    width: 88px;
     height: auto;
-    margin:0 auto;
-    padding:20px;
-    align-items:left;
+    margin: 0;
+    padding: 8px;
     transition: all 0.3s ease-in-out;
     color: var(--color-text-paragraph)
 }
 
 .logo-pic:hover{
     color: var(--color-hover);
-    max-width: 40%;
-    margin:0 auto;
-    padding: 20px;
+    transform: scale(1.08);
     transition: all 0.3s ease-in-out;
+}
+
+.input {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.follow-input {
+    display: flex;
+    gap: 12px;
+}
+
+.follow-input > .input {
+    flex: 1;
+    min-width: 0;
+}
+
+input,
+select {
+    display: block;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-accent-icons);
+    background-color: rgb(0 0 0 / 85%);
+}
+
+@media (max-width: 520px) {
+    .contenedor-principal {
+        padding: 76px 16px 20px;
+    }
+
+    .tarjeta-escena {
+        padding: 28px 20px;
+    }
+
+    h1,
+    h2 {
+        font-size: 1.25rem;
+        line-height: 1.5;
+    }
 }
 
