@@ -1,1 +1,1 @@
-# social-color
+# digital-print
