@@ -12,20 +12,55 @@
 
 </head>
 <body>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.3.4/p5.min.js" integrity="sha512-zGE8CPs+hefOAOSuF8c8Hbt/DDoL+hsJax12U8UCPomxYkPMf4qhQmJTwSG7KzDjmemumjHFF13pUpouT4Ka1A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <div id="canvas-container"></div>
+
+    <main class="contenedor-principal"> 
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.3.4/p5.min.js" integrity="sha512-zGE8CPs+hefOAOSuF8c8Hbt/DDoL+hsJax12U8UCPomxYkPMf4qhQmJTwSG7KzDjmemumjHFF13pUpouT4Ka1A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="./js/social-story.js"></script>
     <header class="header">
         <a id="cp-link" class="logo-main" target="blank" href="./" target="_blank">
         <img src="./img/icon-page.svg" alt="GirlOctoX" class="logo-pic">
      </a>
     </header>
+
+    <section id="escena1" class="bienvenida">
+         <h1>Digital Print</h1>
+        <p><i>¿Qué tan expuesto estas en Instagram?</i></p>
+         <button class="btn-degradado" onclick="cambiarEscena('escena2')">Iniciar análisis</button>
+    </section>
+
+
+    <section id="escena2" class="tarjeta-escena">
+         <h2>¿Quién eres?</h2>
+        <p><i>¿Qué tan expuesto estas?</i></p>
+        <div class="input">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" placeholder="@tu_usuario" autocomplete="off">
+        </div>
+        <div class="follow-input">
+            <div class="input">
+                <label for="seguidores">Seguidores</label>
+                <input type="number" id="seguidores" placeholder="Ej. 320" min="0">
+            </div>
+            <div class="input">
+                <label for="seguidos">Seguids</label>
+                <input type="number" id="seguidos" placeholder="Ej. 50" min="0">
+            </div>
+        </div>
+
+        <div class="input">
+            <label for="privacidad">Privacidad</label>
+            <select id="privacidad">
+                <option value="publico">Público/ (Cualquiera puede verla).</option>
+                <option value="privado">Privado/ (Solo seguidores de confianza).</option>
+            </select>
+        </div>
+         <button class="btn-degradado" onclick="cambiarEscena('escena2')">Iniciar análisis</button>
+    </section>
+    </main>
+    
     <main>
-        <header>
-            <section>
-                 <h1 class="main-title">Social Story</h1>
-        <p><i>Una historia social interactiva.</i></p>
-            </section>
-        </header>
+       
     </main>
      <img src="./img/icon-begin.svg" alt="Iniciar mi historia." class="icon-begin">
 </body>
