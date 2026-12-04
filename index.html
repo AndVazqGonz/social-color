@@ -1,96 +1,108 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://use.typekit.net/siu1iwm.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Social</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Press+Start+2P&display=swap"
-      rel="stylesheet"
-    />
-    <title>Digital Print</title>
-    <link rel="stylesheet" href="./css/style.css" />
-  </head>
-  <body>
-    <div id="canvas-container"></div>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Press+Start+2P&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="fondo" aria-hidden="true"></div>
 
-    <main class="contenedor-principal">
-      <header class="header">
-        <a
-          id="cp-link"
-          class="logo-main"
-          target="blank"
-          href="./"
-          target="_blank"
-        >
-          <img src="./img/icon-page.svg" alt="GirlOctoX" class="logo-pic" />
-        </a>
-      </header>
+  <header class="header">
+    <a href="#" class="logo" id="logo" aria-label="Color Social, volver al inicio">
+      <img src="./img/icon-page.svg" alt="" width="32" height="32">
+      <span>Color Social</span>
+    </a>
+    <!-- AGREGADO: botón para cambiar entre modo claro y modo oscuro -->
+    <button class="boton-tema" id="btn-tema" type="button" aria-pressed="false">Modo oscuro</button>
+    <!-- FIN AGREGADO -->
+  </header>
 
-    <section id="escena1" class="tarjeta-escena-activa">
-         <h1>Digital Print</h1>
-        <p><i>¿Qué tan expuesto estás en Instagram?</i></p>
-         <button class="btn-degradado" onclick="cambiarEscena('escena2')">Iniciar análisis</button>
+  <main>
+    <!-- Escena 1: bienvenida -->
+    <section class="escena activa" id="escena-bienvenida">
+      <h1>¿De qué color es tu perfil?</h1>
+      <p class="tagline">Lo que muestras, lo que escribes y a quién sigues cuentan una historia. Nosotros la traducimos en una emoción y un color.</p>
+      <button class="boton" id="btn-iniciar">Descubrir mi color</button>
     </section>
 
-      <section id="escena2" class="tarjeta-escena" hidden>
-        <h2>¿Quién eres?</h2>
-        <p><i>¿Qué tan expuesto estas?</i></p>
-        <div class="input">
+    <!-- Escena 2: datos de la cuenta -->
+    <section class="escena" id="escena-datos">
+      <h2>Cuéntanos lo que se ve</h2>
+      <p class="nota">Abre el perfil en Instagram sin iniciar sesión y copia aquí lo que aparece.</p>
+
+      <form id="form-datos" class="formulario" novalidate>
+        <div class="campo">
           <label for="usuario">Usuario</label>
-          <input
-            type="text"
-            id="usuario"
-            placeholder="@tu_usuario"
-            autocomplete="off"
-          />
+          <input id="usuario" name="usuario" type="text" placeholder="@usuario" required autocomplete="off">
         </div>
-        <div class="follow-input">
-          <div class="input">
+        <div class="campo">
+          <label for="nombre">Nombre de la cuenta</label>
+          <input id="nombre" name="nombre" type="text" placeholder="Como aparece en el perfil" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="3" placeholder="La biografía, con sus emojis"></textarea>
+        </div>
+        <div class="fila">
+          <div class="campo">
             <label for="seguidores">Seguidores</label>
-            <input
-              type="number"
-              id="seguidores"
-              placeholder="Ej. 320"
-              min="0"
-            />
+            <input id="seguidores" name="seguidores" type="text" inputmode="decimal" placeholder="1,2 mil" required>
           </div>
-          <div class="input">
-            <label for="seguidos">Seguids</label>
-            <input type="number" id="seguidos" placeholder="Ej. 50" min="0" />
+          <div class="campo">
+            <label for="seguidos">Seguidos</label>
+            <input id="seguidos" name="seguidos" type="text" inputmode="decimal" placeholder="350" required>
           </div>
         </div>
 
-        <div class="input">
-          <label for="privacidad">Privacidad</label>
-          <select id="privacidad">
-            <option value="publico">Público/ (Cualquiera puede verla).</option>
-            <option value="privado">
-              Privado/ (Solo seguidores de confianza).
-            </option>
-          </select>
+        <fieldset class="campo privacidad">
+          <legend>La cuenta es</legend>
+          <label class="opcion"><input type="radio" name="privacidad" value="publica" checked> Pública</label>
+          <label class="opcion"><input type="radio" name="privacidad" value="privada"> Privada</label>
+        </fieldset>
+
+        <div class="campo" id="campo-posts">
+          <label for="posts">Capturas de los posts visibles</label>
+          <input id="posts" name="posts" type="file" accept="image/*" multiple>
+          <div class="miniaturas" id="miniaturas"></div>
         </div>
 
-        <button class="btn-degradado" onclick="evaluarPerfil()">
-          Ver diagnóstico
-        </button>
-      </section>
-      <section id="escena3" class="tarjeta-escena" hidden>
-        <div id="icono-estado" class="badge"></div>
-        <h2 id="titulo-resultado"></h2>
-        <p id="mensaje-resultado" class="texto-diagnostico"></p>
-        <button class="btn-degradado" class="texto-diagnostico"></button>
-      </section>
-    </main>
+        <p class="error" id="error" role="alert"></p>
+        <button class="boton" type="submit">Analizar perfil</button>
+      </form>
+    </section>
 
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.3.4/p5.min.js"
-      integrity="sha512-zGE8CPs+hefOAOSuF8c8Hbt/DDoL+hsJax12U8UCPomxYkPMf4qhQmJTwSG7KzDjmemumjHFF13pUpouT4Ka1A=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
-    <script src="./js/digital-print.js"></script>
-  </body>
+    <!-- Escena 3: carga -->
+    <section class="escena" id="escena-carga" aria-live="polite">
+      <div class="orbe" aria-hidden="true"></div>
+      <h2 id="texto-carga">Leyendo tu perfil…</h2>
+    </section>
+
+    <!-- Escena 4: resultados -->
+    <section class="escena" id="escena-resultados">
+      <p class="usuario-resultado" id="r-usuario"></p>
+      <div class="muestra" id="r-muestra" aria-hidden="true"></div>
+      <p class="color-nombre"><span id="r-color-nombre"></span> <span class="hex" id="r-hex"></span></p>
+      <h2 class="emocion" id="r-emocion"></h2>
+      <p class="perfil" id="r-perfil"></p>
+      <p class="mensaje" id="r-mensaje"></p>
+      <div class="paleta" id="r-paleta" aria-label="Colores de tus posts"></div>
+      <button class="boton" id="btn-reiniciar">Analizar otra cuenta</button>
+    </section>
+  </main>
+
+  <!-- p5 es opcional: si no carga, la página funciona igual -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="js/analisis.js"></script>
+  <script src="js/resultado.js"></script>
+  <script src="js/fondo.js"></script>
+  <script src="js/main.js"></script>
+  <!-- AGREGADO: modo claro / oscuro -->
+  <script src="js/tema.js"></script>
+  <!-- FIN AGREGADO -->
+</body>
 </html>
