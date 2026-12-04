@@ -155,6 +155,9 @@ body.modo-resultado :focus-visible { outline-color: var(--color-texto); }
 
 #escena-resultados { gap: 1rem; }
 .usuario-resultado { font-weight: 600; opacity: 0.85; }
+.resumen-perfil { display: flex; align-items: center; gap: 0.9rem; text-align: left; }
+.resumen-perfil img { flex: 0 0 auto; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid currentColor; }
+.estadisticas { font-size: 0.88rem; opacity: 0.82; }
 .muestra {
   width: clamp(140px, 30vw, 200px); aspect-ratio: 1;
   border-radius: 50%;

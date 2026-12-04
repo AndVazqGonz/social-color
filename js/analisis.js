@@ -110,7 +110,10 @@ function analizarTexto(nombre, descripcion) {
 
 // ---------- Números ----------
 function analizarNumeros(seguidores, seguidos) {
-  const ratio = seguidores / Math.max(seguidos, 1);
+  // Si Instagram no devuelve alguno de los contadores, conserva un perfil neutral.
+  const ratio = typeof seguidores === 'number' && typeof seguidos === 'number'
+    ? seguidores / Math.max(seguidos, 1)
+    : 1;
   let tipo;
   if (ratio >= 3) tipo = 'inspira';
   else if (ratio >= 1.5) tipo = 'crece';

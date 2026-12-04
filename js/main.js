@@ -14,30 +14,19 @@ function mostrar(nombre) {
     escenas[nombre].classList.add('activa');
     window.scrollTo(0, 0);
   };
-  // Transición suave: la escena actual se desvanece antes de mostrar la siguiente.
   if (!actual || actual === escenas[nombre] || matchMedia('(prefers-reduced-motion: reduce)').matches) return cambiar();
   actual.classList.add('saliendo');
   setTimeout(cambiar, 400);
 }
 
-// ---------- Escena 1 ----------
 document.getElementById('btn-iniciar').addEventListener('click', () => mostrar('datos'));
 
-// ---------- Escena 2 ----------
 const form = document.getElementById('form-datos');
 const campoPosts = document.getElementById('campo-posts');
 const inputPosts = document.getElementById('posts');
 const miniaturas = document.getElementById('miniaturas');
 const error = document.getElementById('error');
-
-// Si la cuenta es privada, se oculta el campo de posts.
-form.querySelectorAll('input[name="privacidad"]').forEach(radio => {
-  radio.addEventListener('change', () => {
-    const privada = form.privacidad.value === 'privada';
-    campoPosts.hidden = privada;
-    if (privada) { inputPosts.value = ''; miniaturas.innerHTML = ''; }
-  });
-});
+const botonAnalizar = form.querySelector('button[type="submit"]');
 
 inputPosts.addEventListener('change', () => {
   miniaturas.innerHTML = '';
@@ -49,41 +38,58 @@ inputPosts.addEventListener('change', () => {
   });
 });
 
+const mensajesErrorAPI = {
+  invalid_username: 'Ese username no es válido. Usa letras, números, puntos o guiones bajos.',
+  user_not_found: 'No existe ninguna cuenta con ese username.',
+  instagram_unavailable: 'Instagram no responde ahora mismo. Inténtalo en unos minutos.',
+  timeout: 'La consulta ha tardado demasiado. Inténtalo de nuevo.',
+  network_error: 'No se pudo conectar con el servidor.',
+  unexpected_error: 'No se pudieron obtener los datos del perfil. Inténtalo de nuevo.'
+};
+
 form.addEventListener('submit', async evento => {
   evento.preventDefault();
   error.textContent = '';
-
-  const datos = {
-    usuario: form.usuario.value.trim().replace(/^@?/, '@'),
-    nombre: form.nombre.value.trim(),
-    descripcion: form.descripcion.value.trim(),
-    seguidores: leerNumero(form.seguidores.value),
-    seguidos: leerNumero(form.seguidos.value),
-    privada: form.privacidad.value === 'privada'
-  };
-
-  if (datos.usuario === '@') return (error.textContent = 'Escribe el usuario de la cuenta.');
-  if (isNaN(datos.seguidores) || isNaN(datos.seguidos)) {
-    return (error.textContent = 'Escribe seguidores y seguidos como aparecen, por ejemplo 1,2 mil o 350.');
+  const username = SocialColorAPI.normalize(form.usuario.value);
+  if (!username) {
+    error.textContent = 'Escribe el username de la cuenta.';
+    return;
   }
 
-  const archivos = datos.privada ? [] : [...inputPosts.files].slice(0, 12);
+  botonAnalizar.disabled = true;
+  botonAnalizar.textContent = 'Consultando…';
   mostrar('carga');
-  const resultado = await analizar(datos, archivos);
-  pintarResultado(datos, resultado);
-  mostrar('resultados');
+  try {
+    const perfil = await SocialColorAPI.getProfile(username);
+    const datos = {
+      usuario: '@' + perfil.username,
+      nombre: perfil.username,
+      descripcion: '',
+      seguidores: perfil.followers,
+      seguidos: perfil.following,
+      publicaciones: perfil.posts,
+      privada: perfil.is_private,
+      foto: perfil.profile_pic_url
+    };
+    const archivos = datos.privada ? [] : [...inputPosts.files].slice(0, 12);
+    const resultado = await analizar(datos, archivos);
+    pintarResultado(datos, resultado);
+    mostrar('resultados');
+  } catch (e) {
+    error.textContent = mensajesErrorAPI[e && e.code] || mensajesErrorAPI.unexpected_error;
+    mostrar('datos');
+  } finally {
+    botonAnalizar.disabled = false;
+    botonAnalizar.textContent = 'Analizar perfil';
+  }
 });
 
-// ---------- Escena 3 ----------
 const textoCarga = document.getElementById('texto-carga');
 const pasosCarga = [
-  'Leyendo tu perfil…',
+  'Consultando tu perfil…',
   'Mirando los colores de tus posts…',
-  'Escuchando tus palabras…',
-  'Midiendo tu círculo…',
   'Encontrando tu color…'
 ];
-
 const esperar = ms => new Promise(r => setTimeout(r, ms));
 
 async function analizar(datos, archivos) {
@@ -102,19 +108,23 @@ async function analizar(datos, archivos) {
   const texto = analizarTexto(datos.nombre, datos.descripcion);
   const numeros = analizarNumeros(datos.seguidores, datos.seguidos);
   const resultado = calcularResultado(datos, visual, texto, numeros);
-
-  await animacion; // la espera deja que la historia se cuente completa
+  await animacion;
   return resultado;
 }
 
-// ---------- Escena 4 ----------
 function pintarResultado(datos, r) {
   const raiz = document.documentElement.style;
   raiz.setProperty('--color-social', r.hex);
   raiz.setProperty('--color-texto', r.colorTexto);
   document.body.classList.add('modo-resultado');
-
   document.getElementById('r-usuario').textContent = datos.usuario;
+  document.getElementById('r-privacidad').textContent = datos.privada ? 'Cuenta privada' : 'Cuenta pública';
+  document.getElementById('r-posts').textContent = formatoContador(datos.publicaciones);
+  document.getElementById('r-seguidores').textContent = formatoContador(datos.seguidores);
+  document.getElementById('r-seguidos').textContent = formatoContador(datos.seguidos);
+  const foto = document.getElementById('r-foto');
+  foto.onerror = function () { this.onerror = null; this.src = './img/icon-page.svg'; };
+  foto.src = datos.foto || './img/icon-page.svg';
   document.getElementById('r-color-nombre').textContent = r.nombreColor;
   document.getElementById('r-hex').textContent = r.hex;
   document.getElementById('r-emocion').textContent = r.emocion;
@@ -130,14 +140,14 @@ function pintarResultado(datos, r) {
     paleta.appendChild(s);
   });
   paleta.hidden = r.paleta.length === 0;
-
-  // Orden de la revelación escalonada.
   [...escenas.resultados.children].forEach((el, i) => el.style.setProperty('--i', i));
-
   Fondo.actualizar(r.hex, r.clave, r.colorTexto);
 }
 
-// ---------- Reiniciar ----------
+function formatoContador(numero) {
+  return typeof numero === 'number' && isFinite(numero) ? numero.toLocaleString('es-MX') : '—';
+}
+
 function reiniciar() {
   document.body.classList.remove('modo-resultado');
   document.documentElement.style.removeProperty('--color-social');
@@ -152,5 +162,4 @@ function reiniciar() {
 
 document.getElementById('btn-reiniciar').addEventListener('click', reiniciar);
 document.getElementById('logo').addEventListener('click', e => { e.preventDefault(); reiniciar(); });
-
 Fondo.iniciar();

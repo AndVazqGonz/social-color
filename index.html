@@ -33,38 +33,13 @@
     <!-- Escena 2: datos de la cuenta -->
     <section class="escena" id="escena-datos">
       <h2>Cuéntanos lo que se ve</h2>
-      <p class="nota">Abre el perfil en Instagram sin iniciar sesión y copia aquí lo que aparece.</p>
+      <p class="nota">Escribe tu username de Instagram. Completaremos los datos disponibles del perfil.</p>
 
       <form id="form-datos" class="formulario" novalidate>
         <div class="campo">
           <label for="usuario">Usuario</label>
-          <input id="usuario" name="usuario" type="text" placeholder="@usuario" required autocomplete="off">
+          <input id="usuario" name="usuario" type="text" placeholder="@usuario" required autocomplete="off" autocapitalize="none" spellcheck="false">
         </div>
-        <div class="campo">
-          <label for="nombre">Nombre de la cuenta</label>
-          <input id="nombre" name="nombre" type="text" placeholder="Como aparece en el perfil" autocomplete="off">
-        </div>
-        <div class="campo">
-          <label for="descripcion">Descripción</label>
-          <textarea id="descripcion" name="descripcion" rows="3" placeholder="La biografía, con sus emojis"></textarea>
-        </div>
-        <div class="fila">
-          <div class="campo">
-            <label for="seguidores">Seguidores</label>
-            <input id="seguidores" name="seguidores" type="text" inputmode="decimal" placeholder="1,2 mil" required>
-          </div>
-          <div class="campo">
-            <label for="seguidos">Seguidos</label>
-            <input id="seguidos" name="seguidos" type="text" inputmode="decimal" placeholder="350" required>
-          </div>
-        </div>
-
-        <fieldset class="campo privacidad">
-          <legend>La cuenta es</legend>
-          <label class="opcion"><input type="radio" name="privacidad" value="publica" checked> Pública</label>
-          <label class="opcion"><input type="radio" name="privacidad" value="privada"> Privada</label>
-        </fieldset>
-
         <div class="campo" id="campo-posts">
           <label for="posts">Capturas de los posts visibles</label>
           <input id="posts" name="posts" type="file" accept="image/*" multiple>
@@ -84,6 +59,13 @@
 
     <!-- Escena 4: resultados -->
     <section class="escena" id="escena-resultados">
+      <div class="resumen-perfil">
+        <img id="r-foto" src="./img/icon-page.svg" alt="Foto de perfil" width="72" height="72">
+        <div>
+          <p id="r-privacidad"></p>
+          <p class="estadisticas"><span id="r-posts"></span> publicaciones · <span id="r-seguidores"></span> seguidores · <span id="r-seguidos"></span> seguidos</p>
+        </div>
+      </div>
       <p class="usuario-resultado" id="r-usuario"></p>
       <div class="muestra" id="r-muestra" aria-hidden="true"></div>
       <p class="color-nombre"><span id="r-color-nombre"></span> <span class="hex" id="r-hex"></span></p>
@@ -97,6 +79,7 @@
 
   <!-- p5 es opcional: si no carga, la página funciona igual -->
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="js/social-color-api.js"></script>
   <script src="js/analisis.js"></script>
   <script src="js/resultado.js"></script>
   <script src="js/fondo.js"></script>
