@@ -8,8 +8,8 @@
   --color-social: #d27c46;
   --color-texto: #FFFFFF;
 
-  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
-  --body: "Figtree", "Segoe UI", sans-serif;
+  --display: "p22-akebono", sans-serif;
+  --body: "dreamteam", sans-serif;
   --step-0: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
   --step-1: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
   --step-2: clamp(1.7rem, 1.3rem + 2vw, 2.8rem);
