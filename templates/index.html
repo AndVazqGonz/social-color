@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta básica de Instagram</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#202124;background:#f5f6f8}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}.card{width:min(620px,100%);background:#fff;border:1px solid #e2e5e9;border-radius:16px;padding:28px;box-sizing:border-box}h1{margin:0 0 8px;font-size:clamp(25px,5vw,36px)}p{color:#606770;line-height:1.5}form{display:flex;gap:10px;margin:22px 0 8px}input,button{font:inherit;border-radius:9px;padding:12px}input{flex:1;min-width:0;border:1px solid #c8ccd2}button{border:0;background:#202124;color:white;cursor:pointer}button:disabled{opacity:.6}#status{min-height:24px;color:#a32626;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}.metric{background:#f5f6f8;border-radius:10px;padding:14px}.metric span{display:block;color:#606770;font-size:13px}.metric strong{font-size:22px}@media(max-width:480px){form{flex-direction:column}.grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Consulta básica de Instagram</h1>
+    <p>Ingresa un username para consultar seguidores, seguidos, publicaciones y privacidad mediante Instaloader.</p>
+    <form id="lookup"><input id="username" placeholder="@username" aria-label="Username" required><button id="submit">Consultar</button></form>
+    <div id="status" role="status"></div>
+    <section id="results" hidden>
+      <h2 id="handle"></h2>
+      <p id="fullName"></p>
+      <p id="biography"></p>
+      <p id="verification"></p>
+      <div class="grid">
+        <div class="metric"><strong id="followers"></strong><span>Seguidores</span></div>
+        <div class="metric"><strong id="following"></strong><span>Seguidos</span></div>
+        <div class="metric"><strong id="posts"></strong><span>Publicaciones</span></div>
+        <div class="metric"><strong id="privacy"></strong><span>Privacidad</span></div>
+      </div>
+      <p id="dataNote" hidden></p>
+    </section>
+  </main>
+  <script>
+    const form=document.querySelector('#lookup'), button=document.querySelector('#submit');
+    const number=n=>n===null||n===undefined?'No disponible':new Intl.NumberFormat('es-MX').format(n);
+    form.addEventListener('submit',async event=>{
+      event.preventDefault(); const username=document.querySelector('#username').value.trim().replace(/^@/,'');
+      const status=document.querySelector('#status'), results=document.querySelector('#results');
+      status.textContent='Consultando…'; results.hidden=true; button.disabled=true;
+      try {
+        const response=await fetch('/api/profile/'+encodeURIComponent(username));
+        const data=await response.json(); if(!response.ok) throw new Error(data.error||'No se pudo consultar el perfil.');
+        document.querySelector('#handle').textContent='@'+data.username;
+        document.querySelector('#fullName').textContent=data.full_name||'Nombre no disponible';
+        document.querySelector('#biography').textContent=data.biography||'Biografía no disponible';
+        document.querySelector('#verification').textContent=data.verified===true?'Cuenta verificada':data.verified===false?'No verificada':'Verificación no disponible';
+        document.querySelector('#followers').textContent=number(data.followers);
+        document.querySelector('#following').textContent=number(data.following);
+        document.querySelector('#posts').textContent=number(data.posts);
+        document.querySelector('#privacy').textContent=data.private?'Privado':'Público';
+        const dataNote=document.querySelector('#dataNote');
+        dataNote.hidden=data.posts!==null&&data.posts!==undefined;
+        dataNote.textContent='Instagram no entregó el contador de publicaciones. No significa que la cuenta tenga cero publicaciones; puede requerir una sesión activa con acceso autorizado.';
+        status.textContent=''; results.hidden=false;
+      } catch(error) { status.textContent=error.message; }
+      finally { button.disabled=false; }
+    });
+  </script>
+</body>
+</html>

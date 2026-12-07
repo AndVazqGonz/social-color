@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Color — Exploración</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--line:#30333b;--muted:#a3a7b2;--text:#f3f4f6;--accent:#c7ff55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:0 auto;padding:42px 22px 64px}.top{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:44px}.brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:11px}h1{font-size:clamp(38px,7vw,72px);line-height:.96;letter-spacing:-.06em;margin:0 0 14px;max-width:760px}.intro{color:var(--muted);max-width:630px;margin:0 0 30px}.layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d8dae0}input,select{width:100%;background:#101216;color:var(--text);border:1px solid #3a3d46;border-radius:9px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}.hint{font-size:11px;color:var(--muted)}.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:3px}.check input{width:auto;accent-color:var(--accent)}.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}.presets button,.copy{border:1px solid var(--line);background:#22252c;color:var(--text);padding:9px 11px;border-radius:9px;font:inherit;font-size:11px;cursor:pointer}.presets button:hover,.copy:hover{border-color:var(--accent)}.visual{min-width:0}.swatch{min-height:230px;border-radius:13px;background:#8d6be8;display:flex;align-items:flex-end;padding:16px;transition:background .2s ease}.swatch span{background:#101114cc;border:1px solid #ffffff35;padding:6px 9px;border-radius:7px;font:12px ui-monospace,monospace}.result{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}.hex{font:600 27px ui-monospace,monospace;letter-spacing:-.04em}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:.12em}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.metric{border-top:1px solid var(--line);padding-top:9px}.metric b{display:block;font:16px ui-monospace,monospace}.metric small{color:var(--muted);font-size:10px}.wheel{height:10px;position:relative;border-radius:99px;margin-top:22px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}.wheel i{position:absolute;top:50%;left:0;width:15px;height:15px;border:3px solid white;border-radius:50%;background:#101114;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #101114}.wheel-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:6px}.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}.chip{min-width:0}.chip-color{height:48px;border-radius:8px;border:1px solid #ffffff20}.chip small{display:block;color:var(--muted);font-size:9px;margin-top:5px}.note{color:var(--muted);font-size:11px;line-height:1.55;margin:17px 0 0}.foot{margin-top:16px;color:var(--muted);font-size:10px}.status{display:inline-flex;align-items:center;gap:7px}.dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.swatch{min-height:200px}}@media(max-width:430px){main{padding:28px 15px}.panel{padding:17px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.top{align-items:flex-start;flex-direction:column}.palette{gap:6px}}
+</style>
+<style>.username-row{display:flex;gap:8px}.username-row input{min-width:0}.fetch{white-space:nowrap;border:1px solid var(--line);background:#22252c;color:var(--text);padding:9px 11px;border-radius:9px;font:inherit;font-size:11px;cursor:pointer}.fetch:disabled{opacity:.6;cursor:wait}</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">Social Color / estudio cromático</div><div class="tag">Exploración · datos editables</div></div>
+  <h1>Una cuenta.<br>Una familia de color.</h1>
+  <p class="intro">Explora cómo los datos observables de un perfil pueden convertirse en un color. Cambia los valores y mira qué papel juega cada uno.</p>
+  <div class="layout">
+    <section class="panel">
+      <h2>Datos del perfil</h2>
+      <div class="fields">
+        <div class="field full"><label for="username">Username</label><div class="username-row"><input id="username" value="@andrea.vg" maxlength="40" autocomplete="off"><button class="fetch" id="fetchProfile" type="button">Cargar perfil</button></div><span class="hint" id="loadStatus">El username da a cada cuenta un punto de partida cromático distinto.</span></div>
+        <div class="field"><label for="followers">Seguidores</label><input id="followers" type="number" min="0" value="12500"></div>
+        <div class="field"><label for="following">Seguidos</label><input id="following" type="number" min="0" value="850"></div>
+        <div class="field"><label for="posts">Publicaciones</label><input id="posts" type="number" min="0" value="320"><label class="check"><input id="postsUnknown" type="checkbox"> Conteo no disponible</label></div>
+        <div class="field"><label for="privacy">Privacidad</label><select id="privacy"><option value="public">Pública</option><option value="private">Privada</option></select></div>
+        <div class="field full"><label for="verified">Verificación</label><select id="verified"><option value="no">No verificada</option><option value="yes">Verificada</option><option value="unknown">No disponible</option></select></div>
+      </div>
+      <div class="presets" aria-label="Perfiles de ejemplo">
+        <button type="button" data-preset="new">Perfil nuevo</button><button type="button" data-preset="creator">Creador activo</button><button type="button" data-preset="private">Perfil privado</button>
+      </div>
+    </section>
+    <section class="panel visual" aria-live="polite">
+      <h2>Color social</h2>
+      <div class="swatch" id="swatch"><span id="swatchName">@andrea.vg</span></div>
+      <div class="result"><div><div class="eyebrow">COLOR PRINCIPAL</div><div class="hex" id="hex">#8D6BE8</div></div><button class="copy" id="copy" type="button">Copiar HEX</button></div>
+      <div class="metrics"><div class="metric"><b id="hueValue">—</b><small>Tono · rueda cromática</small></div><div class="metric"><b id="satValue">—</b><small>Saturación · relación</small></div><div class="metric"><b id="lightValue">—</b><small>Luminosidad · perfil</small></div></div>
+      <div class="wheel" aria-label="Posición del tono en la rueda cromática"><i id="wheelMarker"></i></div><div class="wheel-labels"><span>rojo</span><span>amarillo</span><span>verde</span><span>cian</span><span>azul</span><span>magenta</span><span>rojo</span></div>
+      <div class="palette" aria-label="Variaciones de color"><div class="chip"><div class="chip-color" id="analogLeft"></div><small>Análogo −30°</small></div><div class="chip"><div class="chip-color" id="baseChip"></div><small>Principal</small></div><div class="chip"><div class="chip-color" id="analogRight"></div><small>Análogo +30°</small></div><div class="chip"><div class="chip-color" id="complement"></div><small>Complementario</small></div></div>
+      <p class="note" id="explanation"></p>
+      <div class="foot"><span class="status"><i class="dot"></i> Fórmula de exploración; no es una medición de personalidad o valor.</span></div>
+    </section>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+const logScale=(v,max)=>clamp(Math.log10(Math.max(0,v)+1)/Math.log10(max+1),0,1);
+function usernameHue(value){let hash=2166136261;for(const char of value.toLowerCase()){hash^=char.codePointAt(0);hash=Math.imul(hash,16777619)}return (hash>>>0)%360}
+function hslToHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12;const a=s*Math.min(l,1-l);const f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(255*x).toString(16).padStart(2,'0')).join('').toUpperCase()}
+function update(){
+  const rawName=$('username').value.trim().replace(/^@/,'')||'perfil';
+  const followers=Math.max(0,Number($('followers').value)||0), following=Math.max(0,Number($('following').value)||0);
+  const postsUnknown=$('postsUnknown').checked, posts=postsUnknown?null:Math.max(0,Number($('posts').value)||0), isPrivate=$('privacy').value==='private';
+  // La firma del username distribuye perfiles; los seguidores desplazan el tono suavemente en la rueda.
+  const baseHue=usernameHue(rawName), reach=logScale(followers,10000000), hue=Math.round((baseHue+reach*115)%360);
+  // La proporción entre seguidos y seguidores controla saturación sin dejar que cifras grandes dominen.
+  const relation=following/(followers+following+1), saturation=Math.round(36+relation*56);
+  // La privacidad mueve la luminosidad dentro de bandas cromáticas; evita llevar los colores a negro/blanco.
+  const activity=posts===null?0.5:logScale(posts,5000), lightness=Math.round(isPrivate?45+activity*13:64+activity*13);
+  const main=hslToHex(hue,saturation,lightness), left=hslToHex((hue+330)%360,saturation,lightness), right=hslToHex((hue+30)%360,saturation,lightness), opposite=hslToHex((hue+180)%360,saturation,lightness);
+  $('swatch').style.background=main;$('swatchName').textContent='@'+rawName;$('hex').textContent=main;
+  $('hueValue').textContent=hue+'°';$('satValue').textContent=saturation+'%';$('lightValue').textContent=lightness+'%';$('wheelMarker').style.left=(hue/360*100)+'%';
+  $('analogLeft').style.background=left;$('baseChip').style.background=main;$('analogRight').style.background=right;$('complement').style.background=opposite;
+  const verified=$('verified').value, verification=verified==='yes'?'verificada':verified==='no'?'no verificada':'sin dato de verificación';
+  $('explanation').textContent=`@${rawName} parte de un tono propio (${baseHue}°); sus ${followers.toLocaleString('es-MX')} seguidores lo desplazan hasta ${hue}°. La relación entre ${following.toLocaleString('es-MX')} seguidos y seguidores define ${saturation}% de saturación. La cuenta ${isPrivate?'privada':'pública'} usa una banda de luminosidad ${lightness}%; ${postsUnknown?'el número de publicaciones no está disponible, así que se usa un punto medio.':posts.toLocaleString('es-MX')+' publicaciones ajustan la luminosidad.'} La verificación está ${verification} y se conserva como dato, sin alterar el color.`;
+}
+['username','followers','following','posts','privacy','verified'].forEach(id=>$(id).addEventListener('input',update));
+$('postsUnknown').addEventListener('change',()=>{$('posts').disabled=$('postsUnknown').checked;update()});
+$('fetchProfile').addEventListener('click',async()=>{
+  const username=$('username').value.trim().replace(/^@/,'');if(!username)return;
+  const button=$('fetchProfile'),status=$('loadStatus');button.disabled=true;button.textContent='Consultando…';status.textContent='Consultando el perfil en Flask…';
+  try{
+    const response=await fetch('/api/profile/'+encodeURIComponent(username)),data=await response.json();if(!response.ok)throw new Error(data.error||'No se pudo consultar el perfil.');
+    $('username').value='@'+data.username;$('followers').value=data.followers??0;$('following').value=data.following??0;$('privacy').value=data.private?'private':'public';$('verified').value=data.verified===true?'yes':data.verified===false?'no':'unknown';
+    $('postsUnknown').checked=data.posts===null||data.posts===undefined;$('posts').disabled=$('postsUnknown').checked;$('posts').value=$('postsUnknown').checked?'':data.posts;
+    status.textContent=$('postsUnknown').checked?'Perfil cargado. Publicaciones no disponibles; se usó un punto medio para el cálculo.':'Perfil cargado. Puedes cambiar los valores para explorar.';update();
+  }catch(error){status.textContent=error.message+' Puedes ajustar los valores manualmente.'}
+  finally{button.disabled=false;button.textContent='Cargar perfil'}
+});
+const presets={new:{username:'@perfil.nuevo',followers:85,following:120,posts:4,privacy:'public',verified:'unknown',postsUnknown:false},creator:{username:'@creador.digital',followers:82500,following:640,posts:1200,privacy:'public',verified:'yes',postsUnknown:false},private:{username:'@cuenta.privada',followers:940,following:1100,posts:86,privacy:'private',verified:'no',postsUnknown:false}};
+document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{const p=presets[button.dataset.preset];for(const [key,value] of Object.entries(p))$(key).value=value;$('postsUnknown').checked=p.postsUnknown;$('posts').disabled=p.postsUnknown;update()}));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('hex').textContent);$('copy').textContent='Copiado';setTimeout(()=>$('copy').textContent='Copiar HEX',1200)}catch(e){$('copy').textContent='No disponible'}});
+update();
+</script>
+</body>
+</html>
