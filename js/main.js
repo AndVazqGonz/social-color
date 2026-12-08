@@ -371,3 +371,39 @@ document.getElementById('btn-reiniciar').addEventListener('click', reiniciar);
 document.getElementById('logo').addEventListener('click', e => { e.preventDefault(); reiniciar(); });
 
 Fondo.iniciar();
+
+(() => {
+ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+
+ const textosInteractivos = document.querySelectorAll(
+   '#escena-bienvenida h1, #escena-bienvenida .tagline, ' +
+   '#escena-resultados .emocion, #escena-resultados .perfil, #escena-resultados .mensaje'
+ );
+
+
+ textosInteractivos.forEach(texto => {
+   texto.addEventListener('pointermove', evento => {
+     if (evento.pointerType === 'touch') return;
+
+
+     const rect = texto.getBoundingClientRect();
+     if (!rect.width || !rect.height) return;
+
+
+     const x = ((evento.clientX - rect.left) / rect.width - 0.5) * 5;
+     const y = ((evento.clientY - rect.top) / rect.height - 0.5) * 5;
+     // El desplazamiento máximo es de aproximadamente 2.5 px en cada eje.
+     texto.style.setProperty('--micro-x', `${x.toFixed(2)}px`);
+     texto.style.setProperty('--micro-y', `${y.toFixed(2)}px`);
+   });
+
+
+   const centrar = () => {
+     texto.style.setProperty('--micro-x', '0px');
+     texto.style.setProperty('--micro-y', '0px');
+   };
+   texto.addEventListener('pointerleave', centrar);
+   texto.addEventListener('pointercancel', centrar);
+ });
+})();
