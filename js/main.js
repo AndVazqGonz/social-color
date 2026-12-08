@@ -151,6 +151,132 @@ pintarResultado = function(datos, r) {
  pintarResultadoOriginal(datos, r);
 };
 
+// El mensaje se toma literalmente de r.mensaje, el mismo texto mostrado en pantalla.
+function descargarRecuerdoPNG(datos, r) {
+ const lienzo = document.createElement('canvas');
+ const ctx = lienzo.getContext('2d');
+ const ancho = 1080;
+ const margen = 112;
+ const mensaje = String(r.mensaje || '');
+ const anchoTexto = ancho - margen * 2;
+ const interlineado = 48;
+
+
+ // Ajusta el texto a líneas sin alterar sus palabras ni su puntuación.
+ ctx.font = '400 34px Georgia, serif';
+ const lineas = [];
+ mensaje.split(/\n/).forEach(parrafo => {
+   if (!parrafo.trim()) { lineas.push(''); return; }
+   let linea = '';
+   parrafo.split(/\s+/).forEach(palabra => {
+     const prueba = linea ? `${linea} ${palabra}` : palabra;
+     if (ctx.measureText(prueba).width > anchoTexto && linea) {
+       lineas.push(linea);
+       linea = palabra;
+     } else linea = prueba;
+   });
+   if (linea) lineas.push(linea);
+ });
+
+
+ const inicioMensaje = 890;
+ lienzo.width = ancho;
+ lienzo.height = Math.max(1450, inicioMensaje + lineas.length * interlineado + 190);
+
+
+ // Reasignar el tamaño del canvas reinicia el contexto y sus estilos.
+ ctx.fillStyle = r.hex;
+ ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+
+
+ // Marco editorial discreto para que la tarjeta se sienta como un recuerdo.
+ ctx.strokeStyle = 'rgba(255,255,255,0.58)';
+ ctx.lineWidth = 2;
+ ctx.strokeRect(42, 42, ancho - 84, lienzo.height - 84);
+
+
+ ctx.textAlign = 'center';
+ ctx.fillStyle = r.colorTexto || '#FFFFFF';
+ ctx.font = '600 27px Arial, sans-serif';
+ ctx.fillText('COLOR SOCIAL', ancho / 2, 125);
+
+
+ ctx.font = '400 31px Arial, sans-serif';
+ ctx.fillText(datos.usuario || '@tu-perfil', ancho / 2, 190);
+
+
+ // Medallón central: el círculo conserva exactamente el color social calculado.
+ const cx = ancho / 2;
+ const cy = 475;
+ ctx.save();
+ ctx.shadowColor = 'rgba(0,0,0,0.18)';
+ ctx.shadowBlur = 34;
+ ctx.beginPath();
+ ctx.arc(cx, cy, 205, 0, Math.PI * 2);
+ ctx.fillStyle = 'rgba(255,255,255,0.16)';
+ ctx.fill();
+ ctx.restore();
+ ctx.beginPath();
+ ctx.arc(cx, cy, 178, 0, Math.PI * 2);
+ ctx.fillStyle = r.hex;
+ ctx.fill();
+ ctx.lineWidth = 12;
+ ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+ ctx.stroke();
+
+
+ ctx.fillStyle = r.colorTexto || '#FFFFFF';
+ ctx.font = '600 28px Arial, sans-serif';
+ ctx.fillText(r.nombreColor || 'Mi color social', cx, 735);
+ ctx.font = '400 24px Arial, sans-serif';
+ ctx.fillText(r.hex || '', cx, 778);
+
+
+ ctx.font = '600 48px Georgia, serif';
+ ctx.fillText(r.emocion || '', cx, 855);
+
+
+ // El texto de este bloque es exactamente r.mensaje; solo se distribuye en líneas.
+ ctx.textAlign = 'center';
+ ctx.font = '400 34px Georgia, serif';
+ let y = inicioMensaje;
+ lineas.forEach(linea => {
+   if (linea) ctx.fillText(linea, ancho / 2, y, anchoTexto);
+   y += interlineado;
+ });
+
+
+ ctx.font = '400 20px Arial, sans-serif';
+ ctx.globalAlpha = 0.82;
+ ctx.fillText('Una pequeña memoria de tu universo digital', ancho / 2, lienzo.height - 112);
+ ctx.globalAlpha = 1;
+
+
+ lienzo.toBlob(blob => {
+   if (!blob) {
+     alert('No se pudo crear la imagen. Inténtalo de nuevo.');
+     return;
+   }
+   const url = URL.createObjectURL(blob);
+   const enlace = document.createElement('a');
+   const usuarioArchivo = (datos.usuario || 'resultado').replace(/^@/, '').replace(/[^a-z0-9_-]/gi, '-');
+   enlace.href = url;
+   enlace.download = `mi-color-social-${usuarioArchivo || 'resultado'}.png`;
+   document.body.appendChild(enlace);
+   enlace.click();
+   enlace.remove();
+   setTimeout(() => URL.revokeObjectURL(url), 1000);
+ }, 'image/png');
+}
+
+
+document.getElementById('btn-descargar').addEventListener('click', () => {
+ if (!ultimoResultado) return;
+ descargarRecuerdoPNG(ultimoResultado.datos, ultimoResultado.resultado);
+});
+// FIN AGREGADO: tarjeta-recuerdo PNG
+
+
 
 function textoParaDescargar(datos, r) {
  return [
