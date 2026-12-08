@@ -280,7 +280,7 @@ function descargarRecuerdoPNG(datos, r) {
    y += interlineado;
  });
 
-  ctx.textAlign = 'center';
+
  ctx.font = '400 20px Arial, sans-serif';
  ctx.globalAlpha = 0.82;
  ctx.fillText('Una pequeña memoria de tu universo digital', ancho / 2, lienzo.height - 112);
@@ -311,31 +311,7 @@ document.getElementById('btn-descargar').addEventListener('click', () => {
 });
 // FIN AGREGADO: tarjeta-recuerdo PNG
 
-document.getElementById('btn-compartir').addEventListener('click', async () => {
-  const ayuda = document.getElementById('compartir-ayuda');
-  const destino = window.location.href.split('#')[0];
-  ayuda.hidden = true;
-  ayuda.textContent = '';
 
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'Color Social', text: 'Descubre tu color social.', url: destino });
-      return;
-    } catch (error) {
-      if (error && error.name === 'AbortError') return;   // la persona canceló el diálogo
-    }
-  }
-  if (navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(destino);
-      ayuda.textContent = 'Enlace copiado. Puedes compartirlo con quien quieras.';
-      ayuda.hidden = false;
-      return;
-    } catch (error) { /* se muestra el enlace abajo */ }
-  }
-  ayuda.textContent = `Copia este enlace: ${destino}`;
-  ayuda.hidden = false;
-});
 
 function textoParaDescargar(datos, r) {
  return [
@@ -373,6 +349,15 @@ document.getElementById('btn-descargar').addEventListener('click', () => {
  URL.revokeObjectURL(url);
 });
 
+
+document.getElementById('btn-compartir').addEventListener('click', async () => {
+ const panel = document.getElementById('qr-compartir');
+ const ayuda = document.getElementById('qr-ayuda');
+ const destino = window.location.href.split('#')[0];
+ panel.hidden = false;
+ document.getElementById('codigo-qr').innerHTML = '';
+
+
  if (navigator.share) {
    try {
      await navigator.share({ title: 'Color Social', text: 'Descubre tu color social.', url: destino });
@@ -388,7 +373,21 @@ document.getElementById('btn-descargar').addEventListener('click', () => {
    }
  } else {
    ayuda.textContent = `Comparte este enlace: ${destino}`;
- };
+ }
+
+
+ if (/^https?:$/.test(window.location.protocol) &&
+     !['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+     typeof QRCode !== 'undefined') {
+   new QRCode(document.getElementById('codigo-qr'), {
+     text: destino, width: 160, height: 160,
+     colorDark: '#1F1B2D', colorLight: '#FFFFFF',
+     correctLevel: QRCode.CorrectLevel.M
+   });
+ } else {
+   ayuda.textContent += ' El QR estará disponible cuando publiques el proyecto en una dirección web http(s).';
+ }
+});
 
 // ---------- Reiniciar ----------
 function reiniciar() {
@@ -399,12 +398,6 @@ function reiniciar() {
   miniaturas.innerHTML = '';
   campoPosts.hidden = false;
   error.textContent = '';
-  ultimoResultado = null;
-  // CAMBIADO v2: ya no hay panel QR; se limpia el aviso de compartir
-  const ayudaCompartir = document.getElementById('compartir-ayuda');
-  ayudaCompartir.hidden = true;
-  ayudaCompartir.textContent = '';
-  // FIN AGREGADO
   Fondo.reiniciar();
   mostrar('bienvenida');
 }
@@ -413,169 +406,39 @@ document.getElementById('btn-reiniciar').addEventListener('click', reiniciar);
 document.getElementById('logo').addEventListener('click', e => { e.preventDefault(); reiniciar(); });
 
 Fondo.iniciar();
-// ========== AGREGADO NUEVO: interacción sutil de textos con el cursor ==========
-// Solo afecta el título y los textos principales de la portada y del resultado.
-// No requiere Python ni librerías externas; en pantallas táctiles permanece quieto.
+
 (() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const textosInteractivos = document.querySelectorAll(
-    '#escena-bienvenida h1, #escena-bienvenida .tagline, ' +
-    '#escena-resultados .emocion, #escena-resultados .perfil, #escena-resultados .mensaje'
-  );
 
-  textosInteractivos.forEach(texto => {
-    texto.addEventListener('pointermove', evento => {
-      if (evento.pointerType === 'touch') return;
+ const textosInteractivos = document.querySelectorAll(
+   '#escena-bienvenida h1, #escena-bienvenida .tagline, ' +
+   '#escena-resultados .emocion, #escena-resultados .perfil, #escena-resultados .mensaje'
+ );
 
-      const rect = texto.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
 
-      const x = ((evento.clientX - rect.left) / rect.width - 0.5) * 5;
-      const y = ((evento.clientY - rect.top) / rect.height - 0.5) * 5;
-      // El desplazamiento máximo es de aproximadamente 2.5 px en cada eje.
-      texto.style.setProperty('--micro-x', `${x.toFixed(2)}px`);
-      texto.style.setProperty('--micro-y', `${y.toFixed(2)}px`);
-    });
+ textosInteractivos.forEach(texto => {
+   texto.addEventListener('pointermove', evento => {
+     if (evento.pointerType === 'touch') return;
 
-    const centrar = () => {
-      texto.style.setProperty('--micro-x', '0px');
-      texto.style.setProperty('--micro-y', '0px');
-    };
-    texto.addEventListener('pointerleave', centrar);
-    texto.addEventListener('pointercancel', centrar);
-  });
+
+     const rect = texto.getBoundingClientRect();
+     if (!rect.width || !rect.height) return;
+
+
+     const x = ((evento.clientX - rect.left) / rect.width - 0.5) * 5;
+     const y = ((evento.clientY - rect.top) / rect.height - 0.5) * 5;
+     // El desplazamiento máximo es de aproximadamente 2.5 px en cada eje.
+     texto.style.setProperty('--micro-x', `${x.toFixed(2)}px`);
+     texto.style.setProperty('--micro-y', `${y.toFixed(2)}px`);
+   });
+
+
+   const centrar = () => {
+     texto.style.setProperty('--micro-x', '0px');
+     texto.style.setProperty('--micro-y', '0px');
+   };
+   texto.addEventListener('pointerleave', centrar);
+   texto.addEventListener('pointercancel', centrar);
+ });
 })();
-// ========== FIN AGREGADO NUEVO: interacción sutil de textos con el cursor ==========
-
-// ========== NUEVO v2: letras que reaccionan al cursor + ciclo cromático que nace del cursor ==========
-// Cada letra de la portada y del resultado se aparta y crece un poco al acercar el cursor.
-// El color recorre el arco de tonos en anillos que salen del cursor hacia afuera.
-// Los textos originales no cambian: solo se dividen en <span> (el texto completo sigue disponible para lectores de pantalla).
-const ColorLetras = (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return { refrescar() {} };
-
-  const SELECTORES =
-    '#escena-bienvenida h1, #escena-bienvenida .tagline, ' +
-    '#escena-resultados .emocion, #escena-resultados .perfil, #escena-resultados .mensaje';
-  const RADIO_MOV = 150;    // px: alcance del empuje sobre cada letra
-  const RADIO_COLOR = 260;  // px: alcance del ciclo cromático
-  const ONDA = 1.1;         // grados de tono por píxel (separación entre anillos)
-  const VEL = 0.16;         // px/ms con que los anillos se alejan del cursor
-
-  let bloques = [];
-  const cursor = { x: -9999, y: -9999, activo: false };
-  let raf = 0;
-
-  function dividir(el) {
-    if (el.querySelector('.letra')) return;   // ya está dividido
-    const texto = el.textContent;
-    el.textContent = '';
-    const lector = document.createElement('span');
-    lector.className = 'solo-lector';
-    lector.textContent = texto;
-    el.appendChild(lector);
-    texto.split(/(\s+)/).forEach(tramo => {
-      if (!tramo) return;
-      if (/^\s+$/.test(tramo)) { el.appendChild(document.createTextNode(tramo)); return; }
-      const palabra = document.createElement('span');
-      palabra.className = 'palabra';
-      palabra.setAttribute('aria-hidden', 'true');
-      Array.from(tramo).forEach(ch => {
-        const l = document.createElement('span');
-        l.className = 'letra';
-        l.textContent = ch;
-        palabra.appendChild(l);
-      });
-      el.appendChild(palabra);
-    });
-  }
-
-  function refrescar() {
-    bloques = [...document.querySelectorAll(SELECTORES)].map(el => {
-      dividir(el);
-      const letras = [...el.querySelectorAll('.letra')].map(e => ({ el: e, x: 0, y: 0, s: 1, k: 0, h: 0 }));
-      return { el, letras, reposo: true };
-    });
-  }
-
-  function colorBase(el) {
-    const m = getComputedStyle(el).color.match(/[\d.]+/g) || [0, 0, 0];
-    return { r: +m[0], g: +m[1], b: +m[2] };
-  }
-
-  function marco(t) {
-    raf = 0;
-    let activo = false;
-    for (const b of bloques) {
-      const caja = b.el.getBoundingClientRect();
-      const cerca = cursor.activo && caja.width > 0 &&
-        cursor.x > caja.left - RADIO_COLOR && cursor.x < caja.right + RADIO_COLOR &&
-        cursor.y > caja.top - RADIO_COLOR && cursor.y < caja.bottom + RADIO_COLOR;
-      if (!cerca && b.reposo) continue;
-
-      const base = colorBase(b.el);
-      const oscuro = (0.299 * base.r + 0.587 * base.g + 0.114 * base.b) < 140;
-      const claridad = oscuro ? 0.42 : 0.78;   // tono legible sobre texto oscuro o claro
-
-      // Lectura de posiciones (antes de escribir estilos). El centro se calcula sin el desplazamiento actual.
-      const centros = b.letras.map(l => {
-        const r = l.el.getBoundingClientRect();
-        return { x: r.left + r.width / 2 - l.x, y: r.top + r.height / 2 - l.y };
-      });
-
-      let quieto = true;
-      b.letras.forEach((l, i) => {
-        let tx = 0, ty = 0, ts = 1, tk = 0;
-        if (cerca) {
-          const dx = centros[i].x - cursor.x, dy = centros[i].y - cursor.y;
-          const d = Math.hypot(dx, dy);
-          if (d < RADIO_MOV) {
-            const f = 1 - d / RADIO_MOV, e = f * f, n = d || 1;
-            tx = dx / n * e * 16;
-            ty = dy / n * e * 16 - e * 6;
-            ts = 1 + e * 0.55;
-          }
-          if (d < RADIO_COLOR) {
-            tk = Math.pow(1 - d / RADIO_COLOR, 1.1);
-            l.h = (((d * ONDA - t * VEL * ONDA) % 360) + 360) % 360;   // los anillos se alejan del cursor
-          }
-        }
-        l.x += (tx - l.x) * 0.18;
-        l.y += (ty - l.y) * 0.18;
-        l.s += (ts - l.s) * 0.18;
-        l.k += (tk - l.k) * 0.14;
-
-        const enReposo = Math.abs(l.x) < 0.05 && Math.abs(l.y) < 0.05 && Math.abs(l.s - 1) < 0.002 && l.k < 0.02;
-        if (enReposo) {
-          l.x = l.y = 0; l.s = 1; l.k = 0;
-          l.el.style.transform = '';
-          l.el.style.color = '';
-        } else {
-          quieto = false;
-          l.el.style.transform = `translate(${l.x.toFixed(2)}px, ${l.y.toFixed(2)}px) scale(${l.s.toFixed(3)})`;
-          const c = hslARgb(l.h, 0.9, claridad);   // función de resultado.js
-          const m = mezclar(base, c, l.k);         // función de resultado.js
-          l.el.style.color = `rgb(${Math.round(m.r)}, ${Math.round(m.g)}, ${Math.round(m.b)})`;
-        }
-      });
-      b.reposo = quieto && !cerca;
-      if (cerca || !quieto) activo = true;
-    }
-    if (activo) raf = requestAnimationFrame(marco);
-  }
-
-  function arrancar() { if (!raf) raf = requestAnimationFrame(marco); }
-
-  window.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;   // en pantallas táctiles permanece quieto
-    cursor.x = e.clientX; cursor.y = e.clientY; cursor.activo = true;
-    arrancar();
-  });
-  document.documentElement.addEventListener('pointerleave', () => { cursor.activo = false; arrancar(); });
-  window.addEventListener('blur', () => { cursor.activo = false; arrancar(); });
-
-  refrescar();
-  return { refrescar };
-})();
-// ========== FIN NUEVO v2: letras ==========
