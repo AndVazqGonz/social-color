@@ -241,3 +241,100 @@ body.modo-resultado .boton-tema { border-color: var(--color-texto); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ========== AGREGADO: estilos de verificación, descarga y QR ========== */
+.ayuda-campo {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.estado-verificacion {
+  max-width: 52ch;
+  font-size: 0.88rem;
+  opacity: 0.82;
+}
+.acciones-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+.boton-secundario {
+  background: transparent;
+  color: inherit;
+  border: 1.5px solid currentColor;
+}
+body.modo-resultado .boton-secundario {
+  background: transparent;
+  color: var(--color-texto);
+  border-color: var(--color-texto);
+}
+.qr-compartir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  max-width: min(100%, 22rem);
+}
+.qr-compartir p, .qr-compartir small { font-size: 0.88rem; }
+#codigo-qr {
+  min-width: 160px;
+  min-height: 160px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 8px;
+}
+#codigo-qr img, #codigo-qr canvas { display: block; }
+@media (max-width: 520px) {
+  .acciones-resultado { flex-direction: column; align-items: stretch; }
+  .acciones-resultado .boton { width: 100%; }
+}
+/* ========== FIN AGREGADO ========== */
+
+/* ========== AGREGADO NUEVO: microinteracción fluida de textos ========== */
+/* Portada y resultado: movimiento mínimo, con retorno suave al retirar el cursor. */
+#escena-bienvenida h1,
+#escena-bienvenida .tagline,
+#escena-resultados .emocion,
+#escena-resultados .perfil,
+#escena-resultados .mensaje {
+  --micro-x: 0px;
+  --micro-y: 0px;
+  translate: var(--micro-x) var(--micro-y);
+  transition:
+    translate 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    text-shadow 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#escena-bienvenida h1:hover,
+#escena-bienvenida h1:focus-visible {
+  color: var(--accent);
+  text-shadow: 0 8px 26px rgba(70, 93, 210, 0.13);
+}
+
+#escena-bienvenida .tagline:hover {
+  color: var(--ink);
+}
+
+#escena-resultados .emocion:hover,
+#escena-resultados .perfil:hover,
+#escena-resultados .mensaje:hover {
+  text-shadow: 0 5px 22px color-mix(in srgb, var(--color-texto) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #escena-bienvenida h1,
+  #escena-bienvenida .tagline,
+  #escena-resultados .emocion,
+  #escena-resultados .perfil,
+  #escena-resultados .mensaje {
+    translate: none !important;
+    transition: none !important;
+  }
+}
+/* ========== FIN AGREGADO NUEVO: microinteracción fluida de textos ========== */
