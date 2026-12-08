@@ -119,6 +119,9 @@ function pintarResultado(datos, r) {
   document.getElementById('r-hex').textContent = r.hex;
   document.getElementById('r-emocion').textContent = r.emocion;
   document.getElementById('r-perfil').textContent = r.perfil;
+   document.getElementById('r-verificacion').textContent = datos.verificada
+   ? 'Cuenta marcada como verificada: Sí · dato declarado, no comprobado por esta herramienta.'
+   : 'Cuenta marcada como verificada: No · dato declarado por quien realiza el análisis.';
   document.getElementById('r-mensaje').textContent = r.mensaje;
 
   const paleta = document.getElementById('r-paleta');
@@ -135,6 +138,7 @@ function pintarResultado(datos, r) {
   [...escenas.resultados.children].forEach((el, i) => el.style.setProperty('--i', i));
 
   Fondo.actualizar(r.hex, r.clave, r.colorTexto);
+  
 }
 
 // ---------- Reiniciar ----------

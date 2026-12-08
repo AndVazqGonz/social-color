@@ -65,6 +65,16 @@
           <label class="opcion"><input type="radio" name="privacidad" value="privada"> Privada</label>
         </fieldset>
 
+        <!-- AGREGADO: declaración de verificación de la cuenta -->
+       <fieldset class="campo privacidad verificacion">
+         <legend>¿La cuenta aparece como verificada?</legend>
+         <label class="opcion"><input type="radio" name="verificada" value="si" required> Sí</label>
+         <label class="opcion"><input type="radio" name="verificada" value="no" checked> No</label>
+         <small class="ayuda-campo">Este dato lo declara quien realiza el análisis; no se comprueba automáticamente.</small>
+       </fieldset>
+       <!-- FIN AGREGADO: declaración de verificación -->
+
+
         <div class="campo" id="campo-posts">
           <label for="posts">Capturas de los posts visibles</label>
           <input id="posts" name="posts" type="file" accept="image/*" multiple>
@@ -89,14 +99,25 @@
       <p class="color-nombre"><span id="r-color-nombre"></span> <span class="hex" id="r-hex"></span></p>
       <h2 class="emocion" id="r-emocion"></h2>
       <p class="perfil" id="r-perfil"></p>
+       <p class="estado-verificacion" id="r-verificacion"></p>
       <p class="mensaje" id="r-mensaje"></p>
       <div class="paleta" id="r-paleta" aria-label="Colores de tus posts"></div>
+     <div class="acciones-resultado">
+       <button class="boton" id="btn-descargar" type="button">Descargar mi resultado</button>
+       <button class="boton boton-secundario" id="btn-compartir" type="button">Compartir página / ver QR</button>
+     </div>
+     <div class="qr-compartir" id="qr-compartir" hidden>
+       <p>Escanea este código para abrir la página del proyecto.</p>
+       <div id="codigo-qr" aria-label="Código QR para compartir la página"></div>
+       <small id="qr-ayuda"></small>
+     </div>
       <button class="boton" id="btn-reiniciar">Analizar otra cuenta</button>
     </section>
   </main>
 
   <!-- p5 es opcional: si no carga, la página funciona igual -->
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="js/analisis.js"></script>
   <script src="js/resultado.js"></script>
   <script src="js/fondo.js"></script>
