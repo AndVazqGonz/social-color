@@ -41,7 +41,7 @@ body {
   padding: 1.25rem clamp(1rem, 3vw, 2rem);
 }
 .logo {
-  display: inline-flex; align-items: center; gap: 0.6rem;
+    display: inline-flex; align-items: center; gap: 0.6rem;
   color: inherit; text-decoration: none;
   font-family: var(--display); font-weight: 700; font-size: 1.1rem;
   min-height: 44px;
@@ -295,6 +295,16 @@ body.modo-resultado .boton-secundario {
 }
 /* ========== FIN AGREGADO ========== */
 
+.compartir-ayuda {
+  font-size: 0.88rem;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .acciones-resultado { flex-direction: column; align-items: stretch; }
+  .acciones-resultado .boton { width: 100%; }
+}
+
 /* ========== AGREGADO NUEVO: microinteracción fluida de textos ========== */
 /* Portada y resultado: movimiento mínimo, con retorno suave al retirar el cursor. */
 #escena-bienvenida h1,
@@ -338,3 +348,25 @@ body.modo-resultado .boton-secundario {
   }
 }
 /* ========== FIN AGREGADO NUEVO: microinteracción fluida de textos ========== */
+.logo-marca { flex: none; overflow: visible; }
+.logo-giro {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.9s var(--ease-out);
+}
+.logo:hover .logo-giro,
+.logo:focus-visible .logo-giro { transform: rotate(120deg) scale(1.06); }
+.logo-texto { letter-spacing: -0.02em; }
+/* ========== FIN NUEVO v2: logo ========== */
+
+/* ========== NUEVO v2: letras que reaccionan al cursor ========== */
+/* main.js divide cada texto en palabras (.palabra) y letras (.letra).
+   La palabra no se parte al cambiar de línea; cada letra se mueve por separado. */
+.palabra { display: inline-block; white-space: nowrap; }
+.letra { display: inline-block; transform-origin: 50% 65%; }
+/* Texto solo para lectores de pantalla (las letras sueltas están ocultas para ellos) */
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* ========== FIN NUEVO v2: letras ========== */
