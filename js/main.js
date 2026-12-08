@@ -141,6 +141,93 @@ function pintarResultado(datos, r) {
   
 }
 
+let ultimoResultado = null;
+
+
+// Conserva una copia de los datos y del resultado que ya se muestran en pantalla.
+const pintarResultadoOriginal = pintarResultado;
+pintarResultado = function(datos, r) {
+ ultimoResultado = { datos: { ...datos }, resultado: { ...r } };
+ pintarResultadoOriginal(datos, r);
+};
+
+
+function textoParaDescargar(datos, r) {
+ return [
+   'COLOR SOCIAL — MI RESULTADO',
+   '---------------------------',
+   `Cuenta: ${datos.usuario}`,
+   `Nombre: ${datos.nombre || 'No indicado'}`,
+   `Cuenta verificada (dato declarado): ${datos.verificada ? 'Sí' : 'No'}`,
+   `Privacidad: ${datos.privada ? 'Privada' : 'Pública'}`,
+   `Seguidores: ${datos.seguidores}`,
+   `Seguidos: ${datos.seguidos}`,
+   '',
+   `Mi color: ${r.nombreColor} (${r.hex})`,
+   `Emoción: ${r.emocion}`,
+   `Lectura del perfil: ${r.perfil}`,
+   '',
+   r.mensaje,
+   '',
+   'Interpretación creativa basada en los datos introducidos; no es una evaluación oficial de Instagram.'
+ ].join('\\n');
+}
+
+
+document.getElementById('btn-descargar').addEventListener('click', () => {
+ if (!ultimoResultado) return;
+ const { datos, resultado } = ultimoResultado;
+ const archivo = new Blob([textoParaDescargar(datos, resultado)], { type: 'text/plain;charset=utf-8' });
+ const url = URL.createObjectURL(archivo);
+ const enlace = document.createElement('a');
+ enlace.href = url;
+ enlace.download = `color-social-${datos.usuario.replace(/^@/, '').replace(/[^a-z0-9_-]/gi, '-') || 'resultado'}.txt`;
+ document.body.appendChild(enlace);
+ enlace.click();
+ enlace.remove();
+ URL.revokeObjectURL(url);
+});
+
+
+document.getElementById('btn-compartir').addEventListener('click', async () => {
+ const panel = document.getElementById('qr-compartir');
+ const ayuda = document.getElementById('qr-ayuda');
+ const destino = window.location.href.split('#')[0];
+ panel.hidden = false;
+ document.getElementById('codigo-qr').innerHTML = '';
+
+
+ if (navigator.share) {
+   try {
+     await navigator.share({ title: 'Color Social', text: 'Descubre tu color social.', url: destino });
+   } catch (error) {
+     // Si se cancela el diálogo, el QR queda como alternativa.
+   }
+ } else if (navigator.clipboard && window.isSecureContext) {
+   try {
+     await navigator.clipboard.writeText(destino);
+     ayuda.textContent = 'Enlace copiado. Puedes compartirlo con quien quieras.';
+   } catch (error) {
+     ayuda.textContent = `Copia este enlace: ${destino}`;
+   }
+ } else {
+   ayuda.textContent = `Comparte este enlace: ${destino}`;
+ }
+
+
+ if (/^https?:$/.test(window.location.protocol) &&
+     !['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+     typeof QRCode !== 'undefined') {
+   new QRCode(document.getElementById('codigo-qr'), {
+     text: destino, width: 160, height: 160,
+     colorDark: '#1F1B2D', colorLight: '#FFFFFF',
+     correctLevel: QRCode.CorrectLevel.M
+   });
+ } else {
+   ayuda.textContent += ' El QR estará disponible cuando publiques el proyecto en una dirección web http(s).';
+ }
+});
+
 // ---------- Reiniciar ----------
 function reiniciar() {
   document.body.classList.remove('modo-resultado');

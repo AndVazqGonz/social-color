@@ -107,6 +107,47 @@ function crearMensaje(emocion, datos, texto, visual) {
   else if (visual.variedad > 0.5) extra += 'Tus posts juegan con muchos colores distintos. ';
   return MENSAJES[emocion](nombre, extra);
 }
+// AGREGADO: versión más literaria del mensaje, construida con los datos analizados.
+// Se conserva crearMensaje() original arriba; esta función se añade como alternativa.
+function crearMensajeLiterario(emocion, datos, texto, visual, numeros) {
+ const nombre = (datos.nombre || datos.usuario).trim();
+ const bio = (datos.descripcion || '').trim();
+ const bioTexto = bio
+   ? `En tu biografía aparece «${bio.slice(0, 105)}${bio.length > 105 ? '…' : ''}», una pequeña pista de aquello que eliges poner en palabras.`
+   : 'A falta de una biografía, tu presencia se deja leer en otros rastros: en las proporciones de tu comunidad y en los tonos que eliges compartir.';
+ const palabra = texto.encontradas.find(p => /\p{L}{3,}/u.test(p));
+ const frasePalabra = palabra ? ` La palabra «${palabra}» aparece como un hilo que atraviesa tu descripción.` : '';
+ const fraseVisual = visual
+   ? (visual.variedad > 0.5
+     ? ' En tus imágenes conviven matices distintos; tu espacio no se queda quieto en un solo paisaje.'
+     : ' Tus imágenes mantienen cierta unidad cromática, como si varias escenas pertenecieran a una misma atmósfera.')
+   : (datos.privada
+     ? ' Al ser una cuenta privada, la lectura visual es parcial: también hay una historia en lo que decides reservar.'
+     : ' No se añadieron imágenes al análisis, así que el color nace sobre todo de las palabras y de la relación entre tus cifras.');
+ const comunidad = {
+   inspira: `Con ${datos.seguidores} seguidores frente a ${datos.seguidos} cuentas seguidas, tu perfil dibuja una presencia que alcanza a más personas de las que sigue.`,
+   crece: `Tu comunidad tiene más seguidores (${datos.seguidores}) que cuentas seguidas (${datos.seguidos}); hay una sensación de impulso y expansión en esa proporción.`,
+   conecta: `Tus ${datos.seguidores} seguidores y las ${datos.seguidos} cuentas que sigues mantienen una proporción cercana: una imagen de intercambio y encuentro.`,
+   observa: `Sigues a ${datos.seguidos} cuentas y te siguen ${datos.seguidores}; tu recorrido parece inclinarse hacia mirar, descubrir y recoger señales de otros espacios.`
+ }[numeros.tipo];
+ const privacidad = datos.privada
+   ? ' La privacidad funciona como un umbral: no todo está hecho para ser visto por cualquiera.'
+   : ' Al ser pública, tu cuenta deja más ventanas abiertas a quienes llegan desde fuera.';
+ const verificacion = datos.verificada
+   ? ' También indicaste que la cuenta aparece como verificada; ese distintivo forma parte de la imagen del perfil, aunque esta herramienta no lo valida.'
+   : ' Indicarse como no verificada no resta valor a lo que compartes: el carácter del perfil se construye con mucho más que una insignia.';
+ const cierre = {
+   alegria: 'Tu color se inclina hacia la alegría: una luz que no necesariamente hace ruido, pero que deja algo encendido después de pasar.',
+   calma: 'Tu color encuentra su centro en la calma: una pausa habitable entre lo que muestras y lo que prefieres conservar.',
+   pasion: 'Tu color guarda la fuerza de la pasión: una presencia intensa, hecha de elecciones que parecen tener pulso propio.',
+   nostalgia: 'Tu color se acerca a la nostalgia: como una fotografía que conserva algo del instante incluso cuando el tiempo ya siguió adelante.',
+   misterio: 'Tu color se mueve en el misterio: no como una puerta cerrada, sino como una invitación a imaginar lo que queda fuera del encuadre.',
+   curiosidad: 'Tu color habla de curiosidad: una colección de señales, intereses y caminos que todavía pueden abrirse.'
+ }[emocion];
+
+
+ return `${nombre}, tu perfil no es solamente una suma de publicaciones y cifras: es una pequeña constelación de decisiones. ${bioTexto}${frasePalabra}${fraseVisual} ${comunidad}${privacidad}${verificacion} ${cierre}`;
+}
 
 // ---------- Resultado final ----------
 function calcularResultado(datos, visual, texto, numeros) {
